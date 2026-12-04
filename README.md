@@ -1,35 +1,27 @@
-# railway-icons-site
+# assets
 
-Statyczna strona (Astro) hostująca ikony SVG usług Railway na GitLab Pages.
-Strona główna pokazuje wszystkie ikony z `public/icons/` (podgląd na jasnym
-i ciemnym tle) i pozwala skopiować publiczny URL pliku do wklejenia w panelu
-Railway (ustawienia serwisu → ikona).
+Static SVG asset hosting on GitLab Pages. The index page lists every file
+from `public/icons/` with a light/dark preview and a copy-URL button.
 
-## Lokalnie
+## Local development
 
 ```bash
 npm install
 npm run dev        # http://localhost:4321
-npm run build      # wynik w dist/
+npm run build      # output in dist/
 ```
 
-## Wdrożenie na GitLab Pages
+## Deployment
 
-1. Utwórz projekt w GitLabie i wypchnij to repozytorium na branch domyślny
-   (`main`).
-2. Pipeline `pages` z `.gitlab-ci.yml` zbuduje stronę i opublikuje ją pod
-   adresem widocznym w **Deploy → Pages** (zwykle
-   `https://<namespace>.gitlab.io/<projekt>`).
-3. Adres bazowy (`base`) ustawia się automatycznie ze zmiennej `CI_PAGES_URL`
-   — nie trzeba nic wpisywać w konfiguracji.
+Pushes to the default branch run the `pages` job from `.gitlab-ci.yml` and
+publish the site (see **Deploy → Pages** for the URL). The base path is
+derived from `CI_PAGES_URL` automatically.
 
-## Dodanie nowej ikony
+## Adding an asset
 
-1. Wrzuć plik `.svg` do `public/icons/` (jasne warianty do
-   `public/icons/light/`).
-2. Commit + push — lista na stronie generuje się automatycznie z katalogu
-   przy buildzie.
+Drop a `.svg` into `public/icons/` (light variants into
+`public/icons/light/`) and push — the index is generated from the directory
+at build time.
 
-Ikony pochodzą z [Lucide](https://lucide.dev) (ISC) i
-[Simple Icons](https://simpleicons.org) (CC0) oraz oficjalnego logo
-[Echo](https://echo.labstack.com).
+Icon sources: [Lucide](https://lucide.dev) (ISC),
+[Simple Icons](https://simpleicons.org) (CC0).
