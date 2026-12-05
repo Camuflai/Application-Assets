@@ -1,8 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// GitHub Pages: strona projektowa serwowana spod
-// https://camuflai.github.io/Application-Assets/
+// GitHub Pages z wlasna domena serwuje strone projektu z roota domeny.
 export default defineConfig({
-	site: 'https://camuflai.github.io',
-	base: '/Application-Assets',
+	site: 'https://assets.camuflai.com',
+	base: '/',
 });
