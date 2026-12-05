@@ -1,0 +1,77 @@
+---
+interface Props {
+	file: string;
+	path: string;
+}
+
+const { file, path } = Astro.props;
+---
+
+<article class="card">
+	<a class="name" href={path}>{file}</a>
+	<slot />
+	<button type="button" data-copy={path}>Copy URL</button>
+</article>
+
+<style>
+	.card {
+		background: #15151c;
+		border: 1px solid #26262f;
+		border-radius: 10px;
+		padding: 0.9rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.7rem;
+	}
+	.name {
+		font-family: ui-monospace, monospace;
+		font-size: 0.8rem;
+		color: #d4d4d8;
+		overflow-wrap: anywhere;
+	}
+	button {
+		margin-top: auto;
+		cursor: pointer;
+		border: 1px solid #3f3f46;
+		background: #27272a;
+		color: #e4e4e7;
+		border-radius: 6px;
+		padding: 0.45rem 0.6rem;
+		font-size: 0.8rem;
+	}
+	button:hover {
+		background: #3f3f46;
+	}
+	button.copied {
+		background: #14532d;
+		border-color: #166534;
+	}
+</style>
+
+<script>
+	const resetTimers = new WeakMap<HTMLButtonElement, number>();
+
+	document.addEventListener('click', async (event) => {
+		if (!(event.target instanceof Element)) return;
+		const button = event.target.closest<HTMLButtonElement>('button[data-copy]');
+		const path = button?.dataset.copy;
+		if (!button || !path) return;
+
+		const url = new URL(path, window.location.origin).href;
+		try {
+			await navigator.clipboard.writeText(url);
+		} catch {
+			window.prompt('Copy the URL manually:', url);
+			return;
+		}
+
+		button.classList.add('copied');
+		button.textContent = 'Copied';
+		window.clearTimeout(resetTimers.get(button));
+		resetTimers.set(button, window.setTimeout(() => {
+			button.classList.remove('copied');
+			button.textContent = 'Copy URL';
+			resetTimers.delete(button);
+		}, 1200));
+	});
+</script>
