@@ -1,4 +1,7 @@
 ---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+
 const categories = [
 	{ label: 'General', path: '/' },
 	{ label: 'Mail', path: '/mail/' },
@@ -17,20 +20,76 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="robots" content="noindex, nofollow" />
+		<link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+		<link rel="icon" href={`${base}/favicon.ico`} sizes="any" />
 		<title>{category} · Assets</title>
+		<script is:inline>
+			(() => {
+				let stored = null;
+				try {
+					stored = localStorage.getItem('theme');
+				} catch {}
+				document.documentElement.dataset.theme =
+					stored ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+			})();
+		</script>
 	</head>
 	<body>
 		<main>
-			<h1>Assets</h1>
-			<nav aria-label="Asset categories">
-				{
-					categories.map(({ label, path }) => (
-						<a href={`${base}${path}`} aria-current={label === category ? 'page' : undefined}>
-							{label}
-						</a>
-					))
-				}
-			</nav>
+			<header>
+				<h1>Assets</h1>
+				<div class="header-actions">
+					<nav aria-label="Asset categories">
+						{
+							categories.map(({ label, path }) => (
+								<a href={`${base}${path}`} aria-current={label === category ? 'page' : undefined}>
+									{label}
+								</a>
+							))
+						}
+					</nav>
+					<button
+						type="button"
+						class="theme-toggle"
+						data-theme-toggle
+						aria-label="Toggle color theme"
+						title="Toggle color theme"
+					>
+						<svg
+							class="icon-moon"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+						</svg>
+						<svg
+							class="icon-sun"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<circle cx="12" cy="12" r="4"></circle>
+							<path d="M12 2v2"></path>
+							<path d="M12 20v2"></path>
+							<path d="m4.93 4.93 1.41 1.41"></path>
+							<path d="m17.66 17.66 1.41 1.41"></path>
+							<path d="M2 12h2"></path>
+							<path d="M20 12h2"></path>
+							<path d="m6.34 17.66-1.41 1.41"></path>
+							<path d="m19.07 4.93-1.41 1.41"></path>
+						</svg>
+					</button>
+				</div>
+			</header>
 			<div class="asset-grid">
 				<slot />
 			</div>
@@ -40,59 +99,175 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <style is:global>
 	:root {
-		color-scheme: dark;
+		color-scheme: light;
+		--bg: #f4f5f7;
+		--heading: #18181b;
+		--text: #27272a;
+		--nav-bg: #e8eaee;
+		--nav-link: #63636e;
+		--nav-active-bg: #ffffff;
+		--nav-active-shadow: 0 1px 3px rgba(16, 17, 21, 0.1);
+		--card-bg: #ffffff;
+		--card-border: #e6e7eb;
+		--card-border-hover: #d8d9df;
+		--card-shadow-hover: 0 10px 28px rgba(17, 18, 23, 0.08);
+		--name: #52525b;
+		--button-bg: #f6f7f9;
+		--button-border: #e0e1e6;
+		--button-text: #3f3f46;
+		--button-hover-bg: #eceef2;
+		--button-hover-border: #d4d5db;
+		--button-hover-text: #18181b;
+		--copied-bg: #ecfdf3;
+		--copied-border: #a6f4c5;
+		--copied-text: #067647;
+		--media-border: #ececf0;
 	}
+
+	:root[data-theme='dark'] {
+		color-scheme: dark;
+		--bg: #0e0e13;
+		--heading: #f4f4f5;
+		--text: #d4d4d8;
+		--nav-bg: #1b1b22;
+		--nav-link: #8e8e99;
+		--nav-active-bg: #2e2e37;
+		--nav-active-shadow: none;
+		--card-bg: #16161d;
+		--card-border: #26262f;
+		--card-border-hover: #3b3b46;
+		--card-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
+		--name: #a1a1aa;
+		--button-bg: #222229;
+		--button-border: #33333c;
+		--button-text: #d4d4d8;
+		--button-hover-bg: #2e2e37;
+		--button-hover-border: #454550;
+		--button-hover-text: #f4f4f5;
+		--copied-bg: #14532d;
+		--copied-border: #166534;
+		--copied-text: #bbf7d0;
+		--media-border: #2e2e37;
+	}
+
 	* {
 		box-sizing: border-box;
 	}
+
 	body {
 		margin: 0;
-		font-family: ui-sans-serif, system-ui, sans-serif;
-		background: #0b0b10;
-		color: #e4e4e7;
+		font-family: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+		background: var(--bg);
+		color: var(--text);
+		-webkit-font-smoothing: antialiased;
+		transition:
+			background-color 0.2s ease,
+			color 0.2s ease;
+	}
+
+	.theme-toggle .icon-sun {
+		display: none;
+	}
+	:root[data-theme='dark'] .theme-toggle .icon-sun {
+		display: block;
+	}
+	:root[data-theme='dark'] .theme-toggle .icon-moon {
+		display: none;
 	}
 </style>
 
 <style>
 	main {
-		max-width: 1100px;
+		max-width: 1200px;
 		margin: 0 auto;
-		padding: 2.5rem 1.25rem 4rem;
+		padding: 2.5rem 1.5rem 4rem;
+	}
+	header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 2rem;
 	}
 	h1 {
-		font-size: 1.1rem;
-		font-weight: 600;
-		margin: 0 0 1rem;
-		color: #a1a1aa;
+		font-size: 1.35rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		margin: 0;
+		color: var(--heading);
+	}
+	.header-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem;
 	}
 	nav {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem;
-		border-bottom: 1px solid #26262f;
-		margin-bottom: 1.5rem;
-		padding-bottom: 0.75rem;
+		gap: 0.25rem;
+		background: var(--nav-bg);
+		border-radius: 999px;
+		padding: 0.3rem;
+		transition: background-color 0.2s ease;
 	}
 	nav a {
-		border: 1px solid transparent;
-		border-radius: 6px;
-		color: #a1a1aa;
-		font-size: 0.875rem;
+		border-radius: 999px;
+		color: var(--nav-link);
+		font-size: 0.85rem;
 		font-weight: 600;
-		padding: 0.5rem 0.85rem;
+		padding: 0.45rem 1rem;
 		text-decoration: none;
+		transition:
+			color 0.15s ease,
+			background-color 0.15s ease,
+			box-shadow 0.15s ease;
 	}
-	nav a:hover,
-	nav a[aria-current='page'] {
-		background: #27272a;
-		color: #e4e4e7;
+	nav a:hover {
+		color: var(--heading);
 	}
 	nav a[aria-current='page'] {
-		border-color: #71717a;
+		background: var(--nav-active-bg);
+		color: var(--heading);
+		box-shadow: var(--nav-active-shadow);
+	}
+	.theme-toggle {
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.55rem;
+		height: 2.55rem;
+		border: none;
+		border-radius: 999px;
+		background: var(--nav-bg);
+		color: var(--nav-link);
+		transition:
+			color 0.15s ease,
+			background-color 0.2s ease;
+	}
+	.theme-toggle:hover {
+		color: var(--heading);
+	}
+	.theme-toggle svg {
+		width: 1.05rem;
+		height: 1.05rem;
 	}
 	.asset-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
-		gap: 1rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+		gap: 1.25rem;
 	}
 </style>
+
+<script>
+	const toggle = document.querySelector('[data-theme-toggle]');
+	toggle?.addEventListener('click', () => {
+		const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+		document.documentElement.dataset.theme = next;
+		try {
+			localStorage.setItem('theme', next);
+		} catch {}
+	});
+</script>
