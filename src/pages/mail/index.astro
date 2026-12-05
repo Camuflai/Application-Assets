@@ -11,7 +11,7 @@ const images = readdirSync(`public/${imageDirectory}`, { withFileTypes: true })
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<AssetCatalog category="Mail">
+<AssetCatalog category="mail">
 	{
 		images.map((file) => {
 			const path = `${base}/${imageDirectory}/${encodeURIComponent(file)}`;
