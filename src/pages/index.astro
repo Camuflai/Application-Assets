@@ -4,30 +4,26 @@ import AssetCatalog from '../components/AssetCatalog.astro';
 import AssetCard from '../components/AssetCard.astro';
 
 const dir = './public/icons';
-const icons = [
-	...readdirSync(dir)
-		.filter((f) => f.endsWith('.svg'))
-		.sort(),
-	...readdirSync(`${dir}/light`)
-		.filter((f) => f.endsWith('.svg'))
-		.sort()
-		.map((f) => `light/${f}`),
-];
+const lightIcons = new Set(readdirSync(`${dir}/light`).filter((f) => f.endsWith('.svg')));
+const icons = readdirSync(dir)
+	.filter((f) => f.endsWith('.svg'))
+	.sort();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <AssetCatalog category="General">
 	{
 		icons.map((file) => {
-			const path = `${base}/icons/${file.split('/').map(encodeURIComponent).join('/')}`;
+			const path = `${base}/icons/${encodeURIComponent(file)}`;
+			const lightPath = lightIcons.has(file) ? `${base}/icons/light/${encodeURIComponent(file)}` : undefined;
 			return (
-				<AssetCard file={file} path={path}>
+				<AssetCard file={file} path={path} lightPath={lightPath}>
 					<div class="swatches">
 						<span class="swatch light">
-							<img src={path} alt="Light background" loading="lazy" />
+							<img src={path} alt="On light background" loading="lazy" />
 						</span>
 						<span class="swatch dark">
-							<img src={path} alt="Dark background" loading="lazy" />
+							<img src={lightPath ?? path} alt="On dark background" loading="lazy" />
 						</span>
 					</div>
 				</AssetCard>
