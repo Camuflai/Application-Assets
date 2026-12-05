@@ -2,15 +2,19 @@
 interface Props {
 	file: string;
 	path: string;
+	lightPath?: string;
 }
 
-const { file, path } = Astro.props;
+const { file, path, lightPath } = Astro.props;
 ---
 
 <article class="card">
 	<a class="name" href={path}>{file}</a>
 	<slot />
-	<button type="button" data-copy={path}>Copy URL</button>
+	<div class="actions">
+		<button type="button" data-copy={path}>Copy URL</button>
+		{lightPath && <button type="button" data-copy={lightPath}>Copy URL (light)</button>}
+	</div>
 </article>
 
 <style>
@@ -29,8 +33,13 @@ const { file, path } = Astro.props;
 		color: #d4d4d8;
 		overflow-wrap: anywhere;
 	}
-	button {
+	.actions {
 		margin-top: auto;
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+	button {
 		cursor: pointer;
 		border: 1px solid #3f3f46;
 		background: #27272a;
@@ -65,12 +74,13 @@ const { file, path } = Astro.props;
 			return;
 		}
 
+		button.dataset.label ??= button.textContent ?? 'Copy URL';
 		button.classList.add('copied');
 		button.textContent = 'Copied';
 		window.clearTimeout(resetTimers.get(button));
 		resetTimers.set(button, window.setTimeout(() => {
 			button.classList.remove('copied');
-			button.textContent = 'Copy URL';
+			button.textContent = button.dataset.label ?? 'Copy URL';
 			resetTimers.delete(button);
 		}, 1200));
 	});
