@@ -1,0 +1,40 @@
+---
+import { readdirSync } from 'node:fs';
+import AssetCatalog from '../../components/AssetCatalog.astro';
+import AssetCard from '../../components/AssetCard.astro';
+
+const files = readdirSync('./public/application', { recursive: true })
+	.filter((file) => /\.(svg|png|jpe?g|gif|webp|avif|ico)$/.test(String(file)))
+	.map(String)
+	.sort();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<AssetCatalog category="application">
+	{files.map((file) => {
+		const path = `${base}/application/${file.split('/').map(encodeURIComponent).join('/')}`;
+		const monochrome = /^(icons|flux|dropzone)\//.test(file);
+		return (
+			<AssetCard file={file} path={path}>
+				<div class="swatches">
+					{['light', 'dark'].map((theme) => (
+						<span class:list={['swatch', theme]}>
+							{monochrome
+								? <span class="monochrome" style={`mask-image: url("${path}")`} aria-hidden="true" />
+								: <img src={path} alt={`On ${theme} background`} loading="lazy" />}
+						</span>
+					))}
+				</div>
+			</AssetCard>
+		);
+	})}
+</AssetCatalog>
+
+<style>
+	.swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+	.swatch { display: flex; align-items: center; justify-content: center; height: 76px; border-radius: 8px; }
+	.light { background: #f4f4f5; color: #18181b; border: 1px solid #e4e4e7; }
+	.dark { background: #101014; color: #f4f4f5; }
+	.monochrome { width: 32px; height: 32px; background: currentColor; mask-position: center; mask-size: contain; mask-repeat: no-repeat; }
+	img { max-width: 64px; max-height: 64px; }
+</style>

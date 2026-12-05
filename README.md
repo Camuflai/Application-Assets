@@ -3,6 +3,8 @@
 Static asset hosting on GitHub Pages at [assets.camuflai.com](https://assets.camuflai.com).
 General (`/`) shows icons on light and dark backgrounds. Mail (`/mail/`) lists
 email illustrations. Each asset has a direct link and a Copy URL button.
+Application (`/application/`) lists the public icons and interface images used by
+CamuflaiRailway, discovered recursively from `public/application/`.
 `/assets.json` returns all asset URLs grouped by category slug, generated at
 build time.
 
@@ -31,4 +33,7 @@ To add a category, register its slug, label, path and asset directories in
 `/assets.json` automatically.
 
 Icon sources: [Lucide](https://lucide.dev) (ISC),
-[Simple Icons](https://simpleicons.org) (CC0).
+[Simple Icons](https://simpleicons.org) (CC0), and
+[Heroicons](https://heroicons.com) (MIT). Application retains the existing
+CamuflaiRailway artwork and third-party brand logos. Lucide and Heroicons license
+notices are included in `public/application/`.
