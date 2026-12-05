@@ -18,11 +18,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          # Repo jest SHA-256, a GitHub nie wspiera fetchowania po surowym SHA,
-          # wiec pobieramy galaz zamiast hasha commita.
-          ref: main
+      # actions/checkout nie obsluguje repo SHA-256 (inituje SHA-1),
+      # wiec klonujemy recznie — git clone negocjuje format z serwerem.
+      - name: Checkout
+        run: git clone --depth=1 --branch main https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
