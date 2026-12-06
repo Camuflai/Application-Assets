@@ -1,5 +1,6 @@
 ---
-import { readdirSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import AssetCatalog from '../../components/AssetCatalog.astro';
 import AssetCard from '../../components/AssetCard.astro';
 
@@ -8,6 +9,9 @@ const files = readdirSync('./public/application', { recursive: true })
 	.map(String)
 	.sort();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+for (const file of files.filter((file) => file.endsWith('.svg'))) {
+	assert(/<svg\b[^>]*\bviewBox\s*=\s*["'][^"']+["']/.test(readFileSync(`public/application/${file}`, 'utf8')), `Missing SVG viewport: ${file}`);
+}
 ---
 
 <AssetCatalog category="application">
